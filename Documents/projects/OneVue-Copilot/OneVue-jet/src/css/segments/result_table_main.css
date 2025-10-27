@@ -1,0 +1,179 @@
+
+/* ============================================================================
+   GLASS GRADIENT TABLE • ADVANCED ANIMATED VARIANT
+   - Compact adaptive mode
+   - Multiple hover / entry animations
+   - Rainy-glass dark aesthetics
+   ============================================================================ */
+
+/* ===================== Variables ===================== */
+:root {
+  --anim-style: hover-float;   /* choose: hover-float | row-glow | pulse | wipe | shimmer */
+  --anim-speed: 6s;
+  --tbl-radius: 14px;
+  --tbl-blur: 14px;
+  --tbl-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  --tbl-bg-light: linear-gradient(145deg,rgba(255,255,255,0.92),rgba(245,245,245,0.75));
+  --tbl-bg-dark: linear-gradient(160deg,rgba(30,30,32,0.85),rgba(12,12,14,0.9));
+}
+
+/* ===================== Table Core ===================== */
+.tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: var(--tbl-radius);
+  overflow: hidden;
+  background: var(--tbl-bg-light);
+  box-shadow: var(--tbl-shadow);
+  font-size: var(--text);
+  backdrop-filter: blur(var(--tbl-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--tbl-blur)) saturate(160%);
+  transition: box-shadow .3s ease, transform .25s ease;
+}
+.tbl:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===================== Header ===================== */
+.tbl thead th {
+  background: linear-gradient(135deg, var(--g-blue), var(--g-blue-2));
+  color: #fff;
+  padding: 10px 12px;
+  font-weight: 600;
+  text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.tbl thead th:last-child { border-right: none; }
+
+/* Header Animations */
+.tbl thead th::after {
+  content:"";
+  position:absolute;
+  top:0;left:-60%;
+  width:40%;height:100%;
+  background:linear-gradient(120deg,rgba(255,255,255,0.15),rgba(255,255,255,0.05) 60%,transparent 100%);
+  transform:skewX(-25deg);
+  animation: shimmer var(--anim-speed) linear infinite;
+}
+
+/* ===================== Body Rows ===================== */
+.tbl tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+  vertical-align: middle;
+}
+.tbl tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--g-blue-3) 18%, var(--surface) 82%); }
+.tbl tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface) 95%, var(--g-blue-3) 5%); }
+
+/* Hover states (depends on animation style) */
+.tbl[anim="hover-float"] tbody tr:hover td {
+  transform: translateY(-2px);
+  background: linear-gradient(145deg,rgba(255,255,255,0.8),rgba(240,240,240,0.6));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g-blue) 30%, transparent);
+}
+.tbl[anim="row-glow"] tbody tr:hover td {
+  background: color-mix(in srgb,var(--g-blue-tint) 35%,#fff 65%);
+  box-shadow: 0 0 12px rgba(127,128,130,0.2);
+}
+.tbl[anim="pulse"] tbody tr:hover td {
+  animation: pulse 1s ease-in-out;
+}
+.tbl[anim="wipe"] tbody tr:hover td::before {
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0.1),transparent);
+  animation: wipe .8s ease forwards;
+}
+.tbl[anim="shimmer"] tbody tr:hover td {
+  background:linear-gradient(90deg,rgba(255,255,255,0.05),rgba(255,255,255,0.2));
+  animation: shimmer var(--anim-speed) linear infinite;
+}
+
+/* ===================== Data Types ===================== */
+.tbl td.num { text-align:right; font-variant-numeric: tabular-nums; }
+.tbl td.text { text-align:left; }
+.tbl td.date { text-align:center; font-weight:600; color:var(--g-blue-2); }
+.tbl td.status {
+  text-align:center; font-weight:600;
+  border-radius:999px; padding:5px 12px;
+  text-transform:capitalize; font-size:12.5px;
+  letter-spacing:.2px; transition:transform .25s ease;
+}
+.tbl td.status:hover{transform:scale(1.05);}
+
+/* Status color tags */
+.tbl td.status[data-val*="success"]{color:#0b8f53;background:linear-gradient(135deg,#e9f9f1,#d5f3e6);}
+.tbl td.status[data-val*="fail"]{color:#d93025;background:linear-gradient(135deg,#fce8e6,#f9d3d1);}
+.tbl td.status[data-val*="pending"]{color:#e37400;background:linear-gradient(135deg,#fff4e5,#ffead0);}
+.tbl td.status[data-val*="running"]{color:#1557b0;background:linear-gradient(135deg,#e8f0fe,#d9e6fc);}
+
+/* ===================== Footer Actions ===================== */
+.actions {
+  display:flex;gap:8px;justify-content:flex-end;margin-top:14px;
+}
+.actions .btn {
+  background:linear-gradient(135deg,var(--g-blue),var(--g-blue-2));
+  color:#fff;border:none;border-radius:10px;
+  padding:8px 16px;font-weight:600;letter-spacing:.2px;cursor:pointer;
+  transition:transform .2s ease,box-shadow .25s ease,filter .25s ease;
+}
+.actions .btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(127,128,130,0.25);
+  filter:brightness(1.1);
+}
+
+/* ===================== Compact Mode ===================== */
+.tbl.compact td, .tbl.compact th {
+  padding:6px 8px;
+  font-size:12px;
+}
+.tbl.compact{font-size:12px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+
+/* ===================== Animations ===================== */
+@keyframes shimmer {
+  0%{left:-60%}50%{left:110%}100%{left:110%}
+}
+@keyframes pulse {
+  0%{transform:scale(1);background:inherit}
+  50%{transform:scale(1.02);background:rgba(255,255,255,0.15)}
+  100%{transform:scale(1);background:inherit}
+}
+@keyframes wipe {
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+/* ===================== Dark Mode ===================== */
+@media (prefers-color-scheme:dark){
+  .tbl {
+    background: var(--tbl-bg-dark);
+    border: 1px solid rgba(70,70,70,0.6);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.7);
+    backdrop-filter: blur(22px) saturate(180%);
+  }
+  .tbl thead th {
+    background: linear-gradient(135deg,#5a5a5a,#2e2e2e);
+    border-right:1px solid rgba(255,255,255,0.08);
+  }
+  .tbl tbody tr:nth-child(odd) td {background:rgba(40,40,42,0.75);}
+  .tbl tbody tr:nth-child(even) td {background:rgba(34,34,36,0.8);}
+  .tbl tbody tr:hover td {
+    background:rgba(70,70,72,0.9);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .tbl td.status[data-val*="success"]{background:linear-gradient(135deg,#144d33,#0b3322);color:#9cf0c6;}
+  .tbl td.status[data-val*="fail"]{background:linear-gradient(135deg,#3b1a1a,#521c1c);color:#ff9c9c;}
+  .tbl td.status[data-val*="pending"]{background:linear-gradient(135deg,#3a2b14,#4a3416);color:#ffce84;}
+  .tbl td.status[data-val*="running"]{background:linear-gradient(135deg,#1d2c4a,#0e1a33);color:#bcd9ff;}
+  .actions .btn{
+    background:linear-gradient(135deg,#7f8082,#333);
+    box-shadow:0 4px 14px rgba(0,0,0,0.7);
+  }
+}

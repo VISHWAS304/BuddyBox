@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Chart Mode Toggle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts (optional) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS (from src/css/segments) -->
+  <link rel="stylesheet" href="../../css/segments/chart_toggle.css">
+</head>
+<body>
+  <div id="chartToggle"
+       class="toggle"
+       role="switch"
+       aria-checked="false"
+       tabindex="0"
+       title="Toggle Chart Mode">
+    <span class="label"><span aria-hidden="true">📊</span> <span class="text">Chart Mode Off</span></span>
+    <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+  </div>
+
+  <!-- JS (same folder as this file) -->
+  <script src="./chart_toggle.js"></script>
+</body>
+</html>

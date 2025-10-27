@@ -1,0 +1,142 @@
+/* ============================================================================
+ 🌿 SUGGESTIONS SECTION — Mint Glass Variant
+ Compatible with OneVue Copilot Sidebar (#pane-sugg)
+ ============================================================================ */
+
+/* ---------- Suggestions Container ---------- */
+#pane-sugg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 160px);
+  scroll-behavior: smooth;
+}
+
+/* ---------- Individual Suggestion Card ---------- */
+#pane-sugg .sugg {
+  position: relative;
+  background: linear-gradient(135deg, #e7faf2 60%, #f4fff9 40%);
+  border: 1px solid color-mix(in srgb, #a2dec3 60%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  padding: 10px 14px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .25s, box-shadow .25s, filter .25s, background .35s;
+}
+
+#pane-sugg .sugg:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(71,182,137,.18);
+  filter: brightness(1.06);
+}
+
+/* ---------- Shimmer Entry ---------- */
+#pane-sugg .sugg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,.35) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: sugg-shimmer 1.4s ease-out forwards;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@keyframes sugg-shimmer {
+  0% { transform: translateX(-120%); opacity: 0.8; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* ---------- Text Content ---------- */
+#pane-sugg .sugg .title {
+  font-weight: 600;
+  font-size: 13.8px;
+  color: var(--ink, #1a3c28);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#pane-sugg .sugg .title i {
+  font-size: 15px;
+  color: #10b981;
+}
+#pane-sugg .sugg .desc {
+  font-size: 12.2px;
+  color: var(--muted, #5b7a6a);
+  line-height: 1.4;
+}
+
+/* ---------- Active & Pulse Animations ---------- */
+#pane-sugg .sugg.active {
+  background: linear-gradient(135deg, #baf5ce, #8de4b5);
+  box-shadow: 0 0 8px rgba(64,214,164,.25);
+}
+#pane-sugg .sugg.pulse {
+  animation: sugg-pulse .45s ease-out;
+}
+@keyframes sugg-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); filter: brightness(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Compact Mode (if needed) ---------- */
+#pane-sugg.compact .sugg {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+#pane-sugg.compact .sugg .title {
+  font-size: 12.5px;
+}
+#pane-sugg.compact .sugg .desc {
+  font-size: 11.5px;
+}
+
+/* ---------- Scrollbar Styling ---------- */
+#pane-sugg::-webkit-scrollbar {
+  width: 6px;
+}
+#pane-sugg::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, #a2dec3 60%, transparent);
+  border-radius: 10px;
+}
+#pane-sugg::-webkit-scrollbar-thumb:hover {
+  background: #8de4b5;
+}
+
+/* ---------- Dark Mode ---------- */
+@media (prefers-color-scheme: dark) {
+  #pane-sugg .sugg {
+    background: linear-gradient(135deg, #1a2c23 60%, #12231b 40%);
+    border-color: color-mix(in srgb, #2e7b5c 50%, transparent);
+    box-shadow: 0 1px 10px rgba(0,0,0,.35);
+  }
+  #pane-sugg .sugg:hover {
+    box-shadow: 0 8px 18px rgba(40,200,140,.25);
+  }
+  #pane-sugg .sugg .title {
+    color: #c2ffd9;
+  }
+  #pane-sugg .sugg .desc {
+    color: #9acfb1;
+  }
+  #pane-sugg .sugg.active {
+    background: linear-gradient(135deg, #245d46, #2c6d52);
+    color: #c2ffd9;
+  }
+  #pane-sugg::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, #2e7b5c 70%, transparent);
+  }
+}

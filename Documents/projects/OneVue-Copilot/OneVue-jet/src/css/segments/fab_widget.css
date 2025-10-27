@@ -1,0 +1,39 @@
+/* ===================== PREMIUM FLOATING FAB (GRAY THEME + DUAL GLITTER) ===================== */
+#fab {
+  position:fixed; right:24px; bottom:24px; width:70px; height:70px; border:none; border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #9a9b9d, #4a4a4b);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1300; overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,0.18), 0 6px 14px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(255,255,255,0.15);
+  transition:transform .35s cubic-bezier(.18,.89,.32,1.28), box-shadow .35s ease, filter .4s ease;
+}
+#fab img {
+  width:38px; height:38px; object-fit:contain; z-index:2;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,0.75)) drop-shadow(0 0 8px rgba(255,255,255,0.35));
+  transition:transform .45s ease, filter .4s ease;
+}
+#fab:hover { transform:translateY(-6px) scale(1.08);
+  box-shadow:0 16px 34px rgba(30,30,30,0.45), 0 8px 20px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.25);
+  filter:brightness(1.08);
+}
+#fab:hover img { transform:scale(1.15) rotate(6deg);
+  filter:drop-shadow(0 0 10px rgba(255,255,255,0.9)) drop-shadow(0 0 14px rgba(255,255,255,0.6));
+}
+#fab::before, #fab::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
+#fab::before {
+  background:conic-gradient(from 0deg, rgba(255,255,255,0.15) 0deg, rgba(255,255,255,0.35) 60deg,
+                             rgba(255,255,255,0) 120deg, rgba(255,255,255,0.15) 180deg,
+                             rgba(255,255,255,0.35) 240deg, rgba(255,255,255,0) 360deg);
+  animation:rotateShine 6s linear infinite; opacity:.45; mix-blend-mode:overlay;
+}
+#fab::after { background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%);
+  animation:pulseAura 3s ease-in-out infinite; opacity:.3; transform:scale(0.9);
+}
+@keyframes rotateShine { 0% { transform:rotate(0deg) } 100% { transform:rotate(360deg) } }
+@keyframes pulseAura { 0%, 100% { transform:scale(0.9); opacity:.25 } 50% { transform:scale(1.15); opacity:.5 } }
+#fab:active { transform:scale(0.96); box-shadow:0 6px 14px rgba(0,0,0,.3); }
+@media (prefers-color-scheme:dark){
+  #fab { background:radial-gradient(circle at 40% 30%, #5a5b5d, #2d2d2e);
+    box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  #fab::before { opacity:.35 } #fab::after { opacity:.25 }
+}

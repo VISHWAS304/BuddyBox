@@ -1,0 +1,17 @@
+/* ===================== Chart Studio ===================== */
+#chart-modal{display:none; position:fixed; inset:0; background:color-mix(in srgb, #000 55%, transparent); z-index:1400; align-items:center; justify-content:center}
+#chart-wrap{
+  width:92%; max-width:1120px; background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:12px; box-shadow:var(--shadow); animation:fadeIn .18s ease-out;
+}
+#chart-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+#chart-title{margin:0; font-size:var(--text-lg); font-weight:700}
+#chart-controls{display:grid; grid-template-columns:repeat(6,minmax(120px,1fr)); gap:8px; margin-bottom:8px}
+#chart-controls label{font-size:var(--text-xs); color:var(--muted); margin-bottom:3px; display:block; font-weight:700}
+#chart-controls select, #chart-controls input[type="color"], #chart-controls input[type="text"]{
+  width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:var(--text-sm)
+}
+#chart-controls input[type="checkbox"]{ transform:translateY(1px) }
+#chart-tools{display:flex; gap:6px; align-items:center}
+#chart-close{border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--muted)}
+#chart-canvas{background:#fff; border:1px solid var(--line); border-radius:12px}

@@ -1,0 +1,170 @@
+/* =====================================================================
+   GLASS PROGRESS • Compact Executive Grey Edition
+   - Smaller professional glass chips
+   - Neutral silver-grey palette
+   - Pulse-glow & flow animations
+   - Built for dashboards and status UIs
+   ===================================================================== */
+
+/* ===================== Container ===================== */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(150,150,150,0.3);
+  background: linear-gradient(150deg, rgba(255,255,255,0.88), rgba(240,240,240,0.6));
+  box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.4), 0 6px 20px rgba(0,0,0,0.05);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.progress:hover {
+  box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.5), 0 10px 26px rgba(0,0,0,0.07);
+  border-color: rgba(170,170,170,0.4);
+}
+
+/* ===================== Log Chips ===================== */
+.p-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  align-items: center;
+  min-height: 16px;
+}
+.p-log .entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #3a3a3a;
+  background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(235,235,235,0.55));
+  border: 1px solid rgba(190,190,190,0.4);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: translateY(4px);
+  animation: chipIn .4s ease-out forwards;
+  transition: background .25s ease, border-color .25s ease, transform .2s ease;
+}
+.p-log .entry:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(145deg, rgba(245,245,245,0.9), rgba(230,230,230,0.7));
+  border-color: rgba(160,160,160,0.5);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+.p-log .entry.fade-out {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.p-ico {
+  font-size: 10px;
+  opacity: .75;
+}
+
+/* ===================== Progress Bar ===================== */
+.bar-wrap {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(180,180,180,0.35);
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(235,235,235,0.7));
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+}
+
+/* ===================== Fill ===================== */
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background:
+    linear-gradient(120deg, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0) 60%) no-repeat,
+    linear-gradient(90deg, #9a9a9a, #6e6e6e);
+  background-size: 200% 100%, 100% 100%;
+  background-position: 0 0, 0 0;
+  box-shadow: 0 0 10px rgba(120,120,120,0.3), inset 0 0 1px rgba(255,255,255,0.4);
+  transition: width .35s cubic-bezier(.25,.8,.25,1), background-position 1.6s linear;
+}
+.fill.anim {
+  background-position: 200% 0, 0 0;
+  animation: flowingLight 2.8s linear infinite;
+}
+
+/* ===================== Percentage Badge ===================== */
+.pct-badge {
+  position: absolute;
+  top: -20px;
+  left: var(--pos, 0%);
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.9);
+  color: #3a3a3a;
+  border: 1px solid rgba(180,180,180,0.45);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  backdrop-filter: saturate(180%) blur(5px);
+  white-space: nowrap;
+  transition: left .3s ease, background .3s ease, color .3s ease;
+}
+
+/* ===================== Animations ===================== */
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(5px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flowingLight {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 200% 0, 0 0; }
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 rgba(120,120,120,0); }
+  50% { box-shadow: 0 0 8px rgba(120,120,120,0.35); }
+}
+
+/* ===================== Dark Mode ===================== */
+@media (prefers-color-scheme: dark) {
+  .progress {
+    background: linear-gradient(150deg, rgba(28,28,30,0.9), rgba(10,10,12,0.94));
+    border: 1px solid rgba(80,80,80,0.45);
+    box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.05), 0 8px 26px rgba(0,0,0,0.65);
+  }
+  .p-log .entry {
+    background: linear-gradient(145deg, rgba(50,50,52,0.85), rgba(28,28,28,0.9));
+    border: 1px solid rgba(90,90,90,0.55);
+    color: #e8eaed;
+  }
+  .p-log .entry:hover {
+    background: linear-gradient(145deg, rgba(90,90,92,0.85), rgba(45,45,45,0.9));
+    border-color: rgba(120,120,120,0.7);
+    animation: pulseGlowDark 2.5s ease-in-out infinite;
+  }
+  .bar-wrap {
+    background: linear-gradient(180deg, rgba(35,35,36,0.9), rgba(20,20,22,0.9));
+    border: 1px solid rgba(90,90,90,0.55);
+  }
+  .fill {
+    background:
+      linear-gradient(120deg, rgba(255,255,255,0.12) 15%, rgba(255,255,255,0) 60%) no-repeat,
+      linear-gradient(90deg, #818181, #5b5b5b);
+    box-shadow: 0 0 10px rgba(100,100,100,0.4), inset 0 0 1px rgba(255,255,255,0.08);
+  }
+  .pct-badge {
+    background: rgba(40,40,42,0.9);
+    border: 1px solid rgba(100,100,100,0.5);
+    color: #e8eaed;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  }
+}
+@keyframes pulseGlowDark {
+  0%,100% { box-shadow: 0 0 0 rgba(180,180,180,0); }
+  50% { box-shadow: 0 0 8px rgba(180,180,180,0.35); }
+}

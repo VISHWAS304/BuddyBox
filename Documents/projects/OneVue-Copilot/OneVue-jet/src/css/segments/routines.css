@@ -1,0 +1,36 @@
+.routine-row{
+  position: relative;
+  background: linear-gradient(135deg, #e7faf2 60%, #f4fff9 40%);
+  border: 1px solid color-mix(in srgb, #a2dec3 60%, var(--chip-brd));
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  transition: transform .25s, box-shadow .25s, filter .25s, background .35s;
+  cursor: pointer; overflow: hidden;
+}
+.routine-row:hover{ transform: translateY(-3px); box-shadow: 0 8px 18px rgba(71,182,137,.18); filter: brightness(1.06) }
+.routine-row::before{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.35) 50%, transparent 100%);
+  transform: translateX(-120%); animation: shimmer-slide 1.4s ease-out forwards;
+  border-radius: inherit; pointer-events: none;
+}
+.routine-row .title{ font-weight:600; font-size:var(--sb-text); color:var(--ink); }
+.routine-row .meta{ font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+.run-count{
+  display:inline-block; padding:1px 7px; border-radius:999px; font-weight:600; font-size:11.5px;
+  background: linear-gradient(135deg, #baf5ce, #8de4b5); color:#1a3c28; box-shadow:0 0 6px rgba(64,214,164,.25);
+  transition: transform .25s, color .25s;
+}
+@keyframes pulseScale{ 0%{ transform:scale(1); color:inherit } 40%{ transform:scale(1.4); color:#0c9b5e } 100%{ transform:scale(1); color:inherit } }
+.run-count.pulse{ animation: pulseScale .45s ease-out; }
+@media (prefers-color-scheme: dark){
+  .routine-row{
+    background: linear-gradient(135deg, #1a2c23 60%, #12231b 40%);
+    border-color: color-mix(in srgb, #2e7b5c 50%, var(--chip-brd));
+    box-shadow: 0 1px 10px rgba(0,0,0,.35);
+  }
+  .run-count{
+    background: linear-gradient(135deg, #245d46, #2c6d52);
+    color:#c2ffd9; box-shadow:0 0 6px rgba(40,200,140,.35);
+  }
+}

@@ -1,0 +1,166 @@
+<!-- 🌱 Floating FAB -->
+<button id="fab" type="button" title="Open OneVue Copilot">
+  <img src="css/images/logo.png" alt="OneVue Copilot" />
+</button>
+
+<!-- 🧠 Main Copilot Panel -->
+<div id="panel" role="dialog" aria-label="OneVue Copilot">
+
+  <!-- Header -->
+  <div id="hdr">
+    <div class="brand">
+      <i></i>
+      <span>OneVue Copilot</span>
+
+      <!-- Top Segmented App Tabs -->
+      <div id="appnav">
+        <div class="seg" role="tablist" aria-label="Mode">
+          <button class="active app-tab" data-mode="data" role="tab">
+            OneVue - Chat with Data
+          </button>
+          <button class="app-tab" data-mode="docs" role="tab">
+            OneVue - AI Invoice Assistant
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-actions">
+      <button id="close" class="btn" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Body Layout -->
+  <div id="body">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div id="sb-head">
+        <div id="sb-tabs" class="seg" role="tablist" aria-label="Sidebar Tabs" style="width:100%;">
+          <button class="active tab" type="button" data-tab="suggestions" role="tab">Suggestions</button>
+          <button class="tab" type="button" data-tab="routines" role="tab">Routines</button>
+          <button class="tab" type="button" data-tab="history" role="tab">History</button>
+        </div>
+      </div>
+
+      <div id="sb-content">
+        <div id="pane-sugg" class="list"></div>
+        <div id="pane-rt" class="list" style="display:none;"></div>
+        <div id="pane-hist" class="list" style="display:none;"></div>
+      </div>
+    </aside>
+
+    <!-- Resizer -->
+    <div id="resizer" title="Drag to resize"></div>
+
+    <!-- Main Chat Section -->
+    <section id="main">
+      <div id="messages">
+        <div class="msg bot">
+           Ask anything, click a suggestion, or pick a history entry.
+        </div>
+      </div>
+
+      <!-- Chart Toggle Frame -->
+      <div id="chart-toggle-slot" style="display:flex;justify-content:center;margin:4px 0;">
+        <iframe
+          src="js/views/chart_toggle.html"
+          style="width:230px;height:48px;border:0;background:transparent;"
+          scrolling="no">
+        </iframe>
+      </div>
+
+      <!-- Input Composer -->
+      <div id="composer">
+        <input id="q" placeholder="Ask about your data…" />
+        <button id="send" class="btn primary" type="button">Send</button>
+      </div>
+    </section>
+
+    <!-- Floating Sidebar Toggle -->
+    <button id="sb-toggle" title="Collapse/Expand sidebar">☰</button>
+  </div>
+</div>
+
+<!-- 📊 Chart Modal -->
+<div id="chart-modal">
+  <div id="chart-wrap">
+
+    <div id="chart-header">
+      <h3 id="chart-title">📊 Trends</h3>
+      <div id="chart-tools">
+        <label style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:var(--text-sm);color:var(--muted);">
+          Color <input id="chart-color" type="color" value="#1a73e8" />
+        </label>
+        <button id="chart-download" class="btn" type="button" title="Download PNG">⬇ PNG</button>
+        <button id="chart-close" type="button" aria-label="Close">&times;</button>
+      </div>
+    </div>
+
+    <div id="chart-controls">
+      <div>
+        <label>Chart Type</label>
+        <select id="chart-type">
+          <option value="bar">bar</option>
+          <option value="line">line</option>
+          <option value="area">area</option>
+          <option value="scatter">scatter</option>
+          <option value="pie">pie</option>
+          <option value="doughnut">doughnut</option>
+          <option value="polarArea">polarArea</option>
+        </select>
+      </div>
+
+      <div><label>X (Group)</label><select id="x-col"></select></div>
+      <div><label>Y (Metrics)</label><select id="y-cols" multiple size="6"></select></div>
+
+      <div>
+        <label>Aggregation</label>
+        <select id="agg">
+          <option>sum</option>
+          <option>avg</option>
+          <option>min</option>
+          <option>max</option>
+          <option>count</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Legend</label>
+        <select id="legend">
+          <option>top</option>
+          <option>bottom</option>
+          <option>left</option>
+          <option>right</option>
+          <option value="hidden">hidden</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Top N</label>
+        <select id="topn">
+          <option value="0">All</option>
+          <option>5</option>
+          <option selected>10</option>
+          <option>15</option>
+          <option>20</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Title</label>
+        <input id="chart-title-input" type="text" placeholder="e.g., Revenue by Month" />
+      </div>
+
+      <div><label><input id="stacked" type="checkbox" /> Stacked</label></div>
+      <div><label><input id="labels" type="checkbox" /> Data labels</label></div>
+      <div><label><input id="gridlines" type="checkbox" checked /> Gridlines</label></div>
+
+      <div style="align-self:end;">
+        <button id="apply-chart" class="btn" type="button">Apply</button>
+      </div>
+    </div>
+
+    <canvas id="chart-canvas" height="130"></canvas>
+  </div>
+</div>
